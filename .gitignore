@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.ckpt
+*.parquet
+*.npy
+*.npz
+.venv/
+.DS_Store
+.env
+kaggle.json

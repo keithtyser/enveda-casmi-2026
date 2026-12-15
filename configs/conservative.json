@@ -1,0 +1,50 @@
+{
+  "name": "v21_1_clean_varpres_t4x2",
+  "submission_ref": 59829999,
+  "kaggle_slug": "keithtyser/casmi26-v21-1-clean-varpres-t4x2",
+  "public_lb": 0.524,
+  "private_lb": 0.476,
+  "note": "Unselected ablation (#3-equivalent Private LB); uses Model /5 (5-FM + v19_isocross_xxl) with conservative w_graft_c2=0.15 and preserve_head_var=True.",
+  "model_variation": "keithtyser/casmi26-v18-assets-v1/PyTorch/v18-supergraft/5",
+  "params": {
+    "max_db_cands": 128,
+    "max_nov_cands": 128,
+    "clamp_active_only": false,
+    "enable_rrf_expand": false,
+    "rrf_nov_cap": 0.25,
+    "rrf_gate_include": false,
+    "mist_tta_inst_ids": [
+      2,
+      3
+    ],
+    "use_mist15": false,
+    "use_r316_s2p": false,
+    "r316_s2p_both": false,
+    "fm_p2s_tta": true,
+    "fm_weights": null,
+    "fm_dir_weights": [
+      0.5,
+      0.5
+    ],
+    "w_graft": 1.2,
+    "w_graft_c2": 0.15,
+    "w_graft_c3": 1.2,
+    "fixed_logit_head": false,
+    "preserve_head_var": true,
+    "gate_gamma": 0.0,
+    "meta_config": null,
+    "w_fm": 0.65,
+    "w_m15": 0.2,
+    "w_xxl_db": 0.15,
+    "w_xxl_nov": 0.15,
+    "w_specgnn": 0.0,
+    "specgnn_mode": "joint",
+    "specgnn_chunk": 32,
+    "base_rrf_blend": 0.0,
+    "base_rrf_k": 12.0,
+    "w_rrf_blend": 0.0,
+    "rrf_k": 4.0,
+    "rrf_clip": 6.0,
+    "raw_clip": 3.5
+  }
+}

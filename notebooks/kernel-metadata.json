@@ -1,0 +1,36 @@
+{
+  "id": "keithtyser/casmi26-v22-0-m6-p2-t4x2",
+  "id_no": 152023287,
+  "title": "CASMI26 v22.0 M6 P2 T4x2",
+  "code_file": "casmi26-v22-0-m6-p2-t4x2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "russcore/casmi-clean-d9-7of11-assets-v1",
+    "russcore/casmi-clean-d9-7of11-code-v7",
+    "russcore/casmi-clean-pubchem-meta-v1",
+    "russcore/casmi-clean-v11-assets-v1",
+    "russcore/casmi-clean-v11e2-fixed-v1",
+    "russcore/casmi-fusion-d9s3-v4",
+    "russcore/casmi-npdb-bank-20261203",
+    "russcore/casmi-r316-weights",
+    "russcore/casmi-token-submission-s12-pm9",
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [
+    "keithtyser/casmi26-v18-assets-v1/PyTorch/v18-supergraft/6"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "Gpu"
+}

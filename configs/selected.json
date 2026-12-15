@@ -1,0 +1,44 @@
+{
+  "title": "CASMI26 v22.0 M6 P2 T4x2",
+  "_V21_PARAMS": {
+    "preserve_head_var": true,
+    "w_graft": 2,
+    "fm_weights": {
+      "r316_soup50": 0.14,
+      "nps_v14_soup50": 0.32,
+      "l10_v15": 0.25,
+      "l11_v14_hard16": 0.29,
+      "t7_v15": 0
+    },
+    "w_xxl_db": 0,
+    "w_graft_c3": 2,
+    "enable_cell5_regio": false,
+    "max_db_cands": 128,
+    "w_graft_c2": 1.2,
+    "enable_rrf_expand": false,
+    "enable_his64_promote": false,
+    "fm_p2s_tta": true,
+    "w_m15": 0,
+    "w_xxl_nov": 0,
+    "w_fm": 1,
+    "enable_s2p_prefix_cache": true,
+    "gate_gamma": 0,
+    "max_nov_cands": 128,
+    "fm_dir_weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "cell5_deadline_h": 8.8,
+  "cell4_limit_s": 28080,
+  "kernel_id": "keithtyser/casmi26-v22-0-m6-p2-t4x2",
+  "selection": {
+    "r316_soup50": "v215_pure",
+    "nps_v14_soup50": "v215_pure",
+    "l11_v14_hard16": "v215_pure",
+    "l10_v15": "v215_pure",
+    "t7_v15": "v21_soup",
+    "v19_mist_xxl": "v21_soup",
+    "v19_isocross_xxl": "v215_db64_pure"
+  }
+}
