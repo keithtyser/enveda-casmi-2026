@@ -1,0 +1,15 @@
+{
+  "RAW_DATA_DIR": "./data/raw",
+  "CLEAN_DATA_DIR": "./data/clean",
+  "TRAIN_DATA_RAW_PATH": "./data/raw/train.parquet",
+  "TEST_DATA_RAW_PATH": "./data/raw/test.parquet",
+  "IDENTITY_FOLDS_DIR": "./var/rebuilt_identity_folds_v1",
+  "SYNTH_DATA_DIR": "./data/synth_fiora_v2",
+  "MODEL_DIR": "./data/models",
+  "CHECKPOINT_DIR": "./data/checkpoints",
+  "CONFIG_DIR": "./configs",
+  "NOTEBOOK_DIR": "./notebooks",
+  "SUBMISSION_DIR": "./submissions",
+  "KAGGLE_INPUT_DIR": "/kaggle/input",
+  "KAGGLE_WORKING_DIR": "/kaggle/working"
+}
