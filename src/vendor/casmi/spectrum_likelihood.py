@@ -960,7 +960,7 @@ def _steered(candidates, beams, vocabulary, t, cache, hidden, allowed, lookahead
 
 
 def _write_beam_cached(model, prefixes, beams, max_new, numbers, device, half, budgets, stop_bars=0, cut=None, follow=None, valid=None,
-                       lookahead=None, value_head=None, record=None, group_codes=None):
+                       lookahead=None, value_head=None, record=None, group_codes=None, nearmiss=None):
     import torch
     bar = BYTE0 + ord('|') - 32
     if follow is not None:
@@ -1026,6 +1026,9 @@ def _write_beam_cached(model, prefixes, beams, max_new, numbers, device, half, b
         else:
             top, where = _steered(candidates, beams, vocabulary, t, cache, hidden, allowed, lookahead, value_head)
         parent, token = torch.div(where, vocabulary, rounding_mode='floor'), where % vocabulary
+        if nearmiss is not None:                             # BRANCH-DECODER: the pruned candidates ranked beams+1 .. beams+window (before the follow moves on)
+            from casmi import branch_decoder
+            branch_decoder.nearmiss_step(nearmiss, t, score, logp, candidates, top, written, beams, follow=follow, bar=bar)
         if follow is not None:
             _follow_step(follow, t, score, logp, candidates, top, parent, token, beams)
         if record is not None:
@@ -1106,7 +1109,7 @@ def _write_beam_cached(model, prefixes, beams, max_new, numbers, device, half, b
 
 
 def write_beam(model, prefixes, *, beams=16, max_new=MAX_STRUCTURE, numbers=False, device='cuda', half=True, budgets=None, cached=None, stop_bars=0, cut=None, follow=None, valid=None,
-               lookahead=None, value_head=None, record=None, group_codes=None):
+               lookahead=None, value_head=None, record=None, group_codes=None, nearmiss=None):
     """Beam search for the structure after each prefix (the tokens of a spectrum-first row up to and including the mass
     pair, encode3's `start`). Per prefix: up to `beams` finished continuations as (summed log-probability, structure
     tokens without EOS), best first. Only characters, EOS and (with `numbers`) number tokens can be written. With
@@ -1128,10 +1131,14 @@ def write_beam(model, prefixes, *, beams=16, max_new=MAX_STRUCTURE, numbers=Fals
     greedy lookahead of k tokens or lambda * log v of a completion-value head (dict A [width, vocabulary], w [width],
     b, lam; 'shuffle': a seed that permutes the bonus among the candidates, a placebo). record (cached beam): one
     dict or None a prefix ('valid' callable, 'per_step'); it gets 'rows': (step, parent state, token, label) for
-    sampled kept texts, label 1 when the text through that token has a returned descendant that parses."""
+    sampled kept texts, label 1 when the text through that token has a returned descendant that parses. nearmiss
+    (cached beam; casmi.branch_decoder.NearMiss or None a prefix): records the pruned candidates near the cut."""
     import torch
     if cached or (cached is None and _plain(model)):
-        return _write_beam_cached(model, prefixes, beams, max_new, numbers, device, half, budgets, stop_bars, cut, follow, valid, lookahead, value_head, record, group_codes)
+        return _write_beam_cached(model, prefixes, beams, max_new, numbers, device, half, budgets, stop_bars, cut, follow, valid, lookahead, value_head, record, group_codes,
+                                  nearmiss)
+    if nearmiss is not None:
+        raise NotImplementedError('near-miss recording needs the cached beam')
     if stop_bars:
         raise NotImplementedError('heads that end at a bar need the cached beam')
     if follow is not None or valid is not None or lookahead is not None or value_head is not None or record is not None:

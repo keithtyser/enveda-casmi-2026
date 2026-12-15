@@ -9,4 +9,6 @@ scipy>=1.12.0
 scikit-learn>=1.4.0
 lightgbm>=4.3.0
 xgboost>=2.0.0
+numba>=0.59.0
+zstandard>=0.22.0
 tqdm>=4.66.0
