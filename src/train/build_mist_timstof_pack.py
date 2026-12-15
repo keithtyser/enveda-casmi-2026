@@ -8,6 +8,7 @@ for Clean-Room Fine-Tuning of Apache-2.0 `72.3M ScaledMIST` (`mist_msg_aug.ckpt`
 """
 from __future__ import annotations
 
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -15,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(r"C:\Users\Owner\.gemini\antigravity-cli\scratch\casmi26-v2")
+ROOT = Path(os.environ.get("CASMI_DATA_DIR", "./data"))
 EXT_MIST_SRC = ROOT / "artifacts/external_permitted/xhhuang__casmi26-frigid-clean-src"
 sys.path.insert(0, str(ROOT / "src"))
 

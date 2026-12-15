@@ -26,6 +26,7 @@ import argparse
 import gc
 import json
 import math
+import os
 import pickle
 import sys
 import time
@@ -41,9 +42,9 @@ from scipy.stats import pearsonr
 from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
-CAMP = Path(r"C:\Users\Owner\Documents\Code\casmi26-campaign")
+CAMP = Path(os.environ.get("CASMI_REPO_DIR", "."))
 CACHE_DIR = ROOT / "artifacts" / "stage_c" / "v21_verify_cache"
-AUTOPSY_DIR = Path(r"C:\Users\Owner\.gemini\antigravity-cli\brain\f2287f40-43b8-4a16-b911-82af42d4dc86\scratch\live_e2e_autopsy")
+AUTOPSY_DIR = Path(os.environ.get("CASMI_AUTOPSY_DIR", ROOT / "artifacts" / "live_e2e_autopsy"))
 OUT_DIR = ROOT / "artifacts" / "aprior_v2"
 
 if str(ROOT / "src") not in sys.path:

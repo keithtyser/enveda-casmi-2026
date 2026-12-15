@@ -46,10 +46,8 @@ import numba as nb
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
-CAMP = Path(r"C:\Users\Owner\Documents\Code\casmi26-campaign")
-DIFF_DIR = Path(
-    r"C:\Users\Owner\.gemini\antigravity-cli\brain\f2287f40-43b8-4a16-b911-82af42d4dc86\scratch\diff_0432_vs_0492"
-)
+CAMP = Path(os.environ.get("CASMI_REPO_DIR", "."))
+DIFF_DIR = Path(os.environ.get("CASMI_DIFF_DIR", REPO / "artifacts" / "diff_0432_vs_0492"))
 E_MASS = 0.000548579909065
 
 if str(REPO / "src") not in sys.path:
