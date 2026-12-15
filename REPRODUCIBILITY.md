@@ -17,7 +17,7 @@ pip install -r requirements.txt
 export CASMI_REPO_DIR="$PWD"
 export CASMI_DATA_DIR="/path/to/casmi_data"
 export PYTHON_BIN="$PWD/.venv/bin/python"
-export PYTHONPATH="$PWD/src/train:$PWD/src/serve:$PWD/src/build:$PWD/src/vendor"
+export PYTHONPATH="$PWD/src/train:$PWD/src/serve:$PWD/src/build:$PWD/src/vendor:$PWD/src/vendor/casmi_v2"
 ```
 
 Exact chemistry version: `rdkit==2026.03.3` matches the official competition metric wheel.
@@ -72,11 +72,14 @@ python src/train/build_mist_timstof_pack.py
 Train the Stage 1 neural families across the 5 identity-disjoint folds:
 
 ```bash
-# Core scoring families
+# All 7 Stage 1 scoring families (5-fold each) + auxiliary prior
 python src/train/train_formula_cf.py
 python src/train/colab_mist_timstof.py
 python src/train/train_frnet_clean.py
+python src/train/train_fragsubstruct_crossenc_411k.py
+python src/train/train_specpred_hr_411k.py
 python src/train/train_specpred_gine_411k_ddp.py
+python src/train/train_specgpt_storyteller_411k.py
 python src/train/train_aprior_v2.py
 
 # Auxiliary retrieval, isomer-ranking, and FIORA-v2 bond-cleavage families
@@ -90,8 +93,6 @@ python src/train/train_clean_fpnet_pb_v2.py
 python src/train/train_clean_peakfp_pb_v1.py
 python src/train/train_mist2026_v2_multispec_gine.py
 ```
-
-Model architectures, featurizers, loss functions, and inference code for the remaining three 5-fold Stage 1 scoring families (`FragSubstruct-CrossEnc`, `SpecPred-HR`, and `SpecGPT`) are included in `src/vendor/casmi_v2/{fragsubstruct_crossenc_infer,specpred_hr_infer,specgpt_storyteller_infer}.py`, with their 5-fold fp16 checkpoints packaged in `russcore/casmi-clean-d9-7of11-assets-v1`.
 
 ### Step 3C: Base Bidirectional Transformers and De Novo Decoders
 Pretrain the autoregressive peak-and-SMILES bidirectional Transformers (`r316`, `long11`, `long10`, `npspec`, and `t7`) and optional NP de novo LoRA:
