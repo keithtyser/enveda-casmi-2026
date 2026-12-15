@@ -300,16 +300,6 @@ The mechanism cuts both ways: a stronger generation score can move a correct pro
 
 ## Code and data
 
-Our code and adapters use the MIT license, and third-party code and databases retain their original licenses.
-
-- **Repository:** [GitHub reproduction repo](https://github.com/keithtyser/enveda-casmi-2026) (training code, inference overlay, configurations, and `REPRODUCIBILITY.md`).
-- **Notebooks:** [Selected 4th-place inference notebook (0.465 private)](https://www.kaggle.com/code/keithtyser/casmi26-v22-0-m6-p2-t4x2) and [conservative-blend inference notebook (0.476 private)](https://www.kaggle.com/code/keithtyser/casmi26-v21-1-clean-varpres-t4x2).
-- **Reranker model weights:** [Quantized bidirectional Transformer adapters and serving overlay](https://www.kaggle.com/models/keithtyser/casmi26-v18-assets-v1).
-- **Stage 1 datasets and base weights:**
-  - [Seven-family scoring weights and reference spectra](https://www.kaggle.com/datasets/russcore/casmi-clean-d9-7of11-assets-v1) and [Stage 1 scoring code](https://www.kaggle.com/datasets/russcore/casmi-clean-d9-7of11-code-v7).
-  - [PubChem neutral-mass metadata](https://www.kaggle.com/datasets/russcore/casmi-clean-pubchem-meta-v1) and [LOTUS and COCONUT natural-product bank](https://www.kaggle.com/datasets/russcore/casmi-npdb-bank-20261203).
-  - [Gated ranker weights and decoder assets](https://www.kaggle.com/datasets/russcore/casmi-clean-v11e2-fixed-v1), [Stage 1 base Transformer weights](https://www.kaggle.com/datasets/russcore/casmi-clean-v11-assets-v1), and [fusion code](https://www.kaggle.com/datasets/russcore/casmi-fusion-d9s3-v4).
-  - [Multi-scan 316M base Transformer weights](https://www.kaggle.com/datasets/russcore/casmi-r316-weights) and [long-scan base Transformer weights and tokenizer](https://www.kaggle.com/datasets/russcore/casmi-token-submission-s12-pm9).
-  - [Official RDKit 2026.03.3 wheel](https://www.kaggle.com/datasets/metric/rdkit-2026-3-3-wheel).
+Our code and adapters use the MIT license, and third-party code and databases retain their original licenses. The repository, inference notebooks, datasets and model weights remain private while Kaggle completes prize verification. We will add the links here once verification finishes.
 
 Happy to answer any questions in the comments.
