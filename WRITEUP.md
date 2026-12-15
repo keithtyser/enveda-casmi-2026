@@ -110,7 +110,7 @@ Each family measures a different kind of agreement between a candidate and the s
 
 ### The first ranker
 
-No single family is right for every molecule, so a ranker learned how to weigh them. Its 106 features included the model scores, reference similarities and biological priors. The ranker itself is an ensemble of 40 LightGBM and 12 XGBoost models. For selected features, we constrained the score to move in only one direction as the feature increased.
+No single family is right for every molecule, so a ranker learned how to weigh them. Its 106 features included the model scores, reference similarities and biological priors. The ranker itself is an ensemble of 36 LightGBM, 12 XGBoost and 4 ListNet weight vectors. For selected features, we constrained the score to move in only one direction as the feature increased.
 
 ### Three gated rankers
 
@@ -276,7 +276,7 @@ The two five-Transformer configurations differed by 0.007 publicly and 0.006 pri
 
 Replay held only 23 Class 3 molecules, so we also simulated novelty across the replay set. We kept only queries where a generator had proposed the correct structure, which left 610 of 635 replay molecules. For those queries, we removed any database credit for that structure and renormalized the database probabilities.
 
-The first step is the trap. Every simulated query already holds a correct generated candidate, so the test measured ranking after a hit. It excluded generation misses, and no gate setting can repair a miss.
+This setup created two traps. Keeping only 610 generation hits inflated absolute scores, while removing database credit hid the cost of displacing a correct database match. Dropping 25 shared misses alone cannot reverse two blends, because it scales both means equally. The reversal came from rewarding bold shifts toward generation without measuring the damage to database queries.
 
 We used this test to judge a gate shift, which moved the gate toward generation when enough Transformers favored a non-database candidate. Shift 3 required all four votes, while shifts 12 and 30 required three and also changed the reranking weights.
 

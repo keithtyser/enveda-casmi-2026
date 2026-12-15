@@ -27,6 +27,11 @@ python src/train/build_extlib_v4_clean.py
 python src/train/build_tier1_clean_cc0.py
 python src/train/build_clean_d9_pubchem_fallback.py
 python src/train/build_mist_timstof_pack.py
+python src/train/rebuild_bank.py \
+  --lotus-gz "$CASMI_DATA_DIR/raw/260413_frozen_metadata.csv.gz" \
+  --coconut-zip "$CASMI_DATA_DIR/raw/coconut_csv-10-2026.zip" \
+  --workers 8 \
+  --out "$CASMI_DATA_DIR/clean/npdb-bank-lotus260413-coconut202610.tsv"
 
 # Build Stage 2 FIORA-v2 synthetic spectrum corpus (1.5M spectra across 250k structures)
 python src/train/build_clean_synth_corpus.py --base "$CASMI_DATA_DIR" --prepare-only
@@ -50,8 +55,9 @@ python src/train/train_specpred_gine_411k_ddp.py
 python src/train/train_specgpt_storyteller_411k.py
 python src/train/train_aprior_v2.py
 
-# Stage 1: Auxiliary retrieval, isomer-ranking, and FIORA-v2 models
-python src/train/train_fiora_v2_bondcleave.py
+# Stage 1: Auxiliary retrieval, isomer-ranking, and FIORA-v2 models (20,000 steps, keep best checkpoints)
+python src/train/train_fiora_v2_bondcleave.py --folds 0 --steps 20000 --k-hard 3
+python src/train/train_fiora_v2_bondcleave.py --folds 1,3,4,2 --steps 20000 --k-hard 3
 python src/train/train_clean_dreams_v1.py
 python src/train/train_dreams_isorank_v2.py
 python src/train/train_fm_isorank_s2p.py
@@ -65,7 +71,7 @@ python src/train/train_mist2026_v2_multispec_gine.py
 python src/train/train_spectrum_likelihood.py --help
 python src/train/train_scheme1_np_denovo_v1.py --help
 
-# Stage 1: OOF scoring, monotone ranker (40 LGB + 12 XGB), and gated two-head LightGBM rankers
+# Stage 1: OOF scoring, monotone ranker (36 LGB + 12 XGB + 4 ListNet), and gated two-head LightGBM rankers
 python src/train/run_clean7_oof_fold.py
 python src/train/train_clean7_ranker.py
 python src/train/train_v8d_symm16fam_deploy_cpu.py

@@ -36,9 +36,9 @@ See [directory_structure.txt](directory_structure.txt) for the full folder tree.
 
 ## Hardware, OS, and Software Environment
 
-- **Training hardware:** Linux CUDA workstations (32 to 96 CPU cores, 128 to 512 GB system RAM, NVIDIA RTX 3090 24 GB / A100 80 GB / H100 80 GB / RTX 5090 32 GB GPUs depending on model family). Stage 2 LoRA reranker fine-tuning runs on 1 to 2 CUDA GPUs with 24+ GB VRAM.
-- **Inference hardware (Kaggle):** Offline Kaggle `GPU T4 x2` (`2x NVIDIA Tesla T4 16 GB`, 4 vCPUs, 29 GB RAM, Internet disabled, completes within the 9-hour runtime limit).
-- **OS and platform:** Ubuntu 22.04 / 24.04 LTS (x86_64), Python 3.12, CUDA 12.x.
+- **Training hardware:** Linux CUDA workstations (8 to 96 CPU cores, 24 to 512 GB system RAM, NVIDIA RTX 3090 24 GB / RTX 4090 24 GB / RTX 5090 32 GB / A100 80 GB / H100 80 GB / GB10 128 GB GPUs depending on model family). Stage 2 LoRA reranker fine-tuning runs on 1 to 2 CUDA GPUs with 24+ GB VRAM.
+- **Inference hardware (Kaggle):** Offline Kaggle `GPU T4 x2` (`2x NVIDIA Tesla T4 16 GB`, 4 vCPUs, ~31 GB RAM, Internet disabled, completes within the 9-hour runtime limit; notebook metadata records Python `3.13.16`).
+- **OS and platform:** Ubuntu 22.04 / 24.04 LTS (x86_64), Python 3.12 / 3.13, CUDA 12.x.
 - **Dependencies:** Install exact pinned versions via `pip install -r requirements.txt` (requires `rdkit==2026.3.3`, matching Kaggle's official `metric/rdkit-2026-3-3-wheel`).
 
 ## Configuration Files

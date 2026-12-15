@@ -66,6 +66,15 @@ python src/train/build_extlib_v4_clean.py
 python src/train/build_tier1_clean_cc0.py
 python src/train/build_clean_d9_pubchem_fallback.py
 python src/train/build_mist_timstof_pack.py
+
+# Rebuild exact LOTUS 260413 + COCONUT 2026-10 TSV bank (476,092 rows, SHA-256 verified)
+# Inputs: 260413_frozen_metadata.csv.gz (https://zenodo.org/records/19360665)
+#         coconut_csv-10-2026.zip (https://coconut.s3.uni-jena.de/prod/downloads/2026-10/coconut_csv-10-2026.zip)
+python src/train/rebuild_bank.py \
+  --lotus-gz "$CASMI_DATA_DIR/raw/260413_frozen_metadata.csv.gz" \
+  --coconut-zip "$CASMI_DATA_DIR/raw/coconut_csv-10-2026.zip" \
+  --workers 8 \
+  --out "$CASMI_DATA_DIR/clean/npdb-bank-lotus260413-coconut202610.tsv"
 ```
 
 ### Step 3B: Stage 1 Scoring Families, Auxiliary Models, and `FIORA-v2`
@@ -83,7 +92,10 @@ python src/train/train_specgpt_storyteller_411k.py
 python src/train/train_aprior_v2.py
 
 # Auxiliary retrieval, isomer-ranking, and FIORA-v2 bond-cleavage families
-python src/train/train_fiora_v2_bondcleave.py
+# Deployed FIORA-v2 weights used --steps 20000 --k-hard 3 (bfloat16, not the 24,000 default)
+# and retained the best checkpoint per fold (steps: 20000, 18000, 18000, 18000, 16000 for folds 0,1,3,4,2).
+python src/train/train_fiora_v2_bondcleave.py --folds 0 --steps 20000 --k-hard 3
+python src/train/train_fiora_v2_bondcleave.py --folds 1,3,4,2 --steps 20000 --k-hard 3
 python src/train/train_clean_dreams_v1.py
 python src/train/train_dreams_isorank_v2.py
 python src/train/train_fm_isorank_s2p.py
@@ -95,7 +107,7 @@ python src/train/train_mist2026_v2_multispec_gine.py
 ```
 
 ### Step 3C: Base Bidirectional Transformers and De Novo Decoders
-Pretrain the autoregressive peak-and-SMILES bidirectional Transformers (`r316`, `long11`, `long10`, `npspec`, and `t7`) and optional NP de novo LoRA:
+Pretrain the autoregressive peak-and-SMILES bidirectional Transformers (`r316`, `long11`, `long10`, `npspec`, and `t7`) and optional NP de novo LoRA. Note the verified parent lineage: `long11` (`3,300k`) branched from `long10` at step `3,250,000`, while `npspec` (`2,600k`) branched from `long10` at step `2,200,000` (not from the final exported `long10_3296k`).
 
 ```bash
 python src/train/train_spectrum_likelihood.py --help
@@ -103,7 +115,7 @@ python src/train/train_scheme1_np_denovo_v1.py --help
 ```
 
 ### Step 3D: Stage 1 Rankers, Gated Two-Head Meta-Rankers, and Parity Check
-Run out-of-fold scoring, fit the monotone first-stage ranker (`40` LightGBM + `12` XGBoost), train the gated two-head LightGBM rankers, and package Stage 1 inference assets:
+Run out-of-fold scoring, fit the monotone first-stage ranker (`36` LightGBM + `12` XGBoost + `4` ListNet weight vectors), train the gated two-head LightGBM rankers, and package Stage 1 inference assets:
 
 ```bash
 python src/train/run_clean7_oof_fold.py
