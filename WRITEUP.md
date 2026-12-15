@@ -3,6 +3,12 @@
 **Team** · `keithtyser`, `russcore`, `dzjiann`, `mitubant`, `ngyzly` · Jensen's mole(cule)s  
 **Result** · 4th of 7,425 teams · 0.465 private MRR@25 · 0.526 public MRR@25
 
+Thank you to Enveda and Kaggle for putting together such an interesting competition. The dataset gave us real tandem spectra of natural products. The hosts also answered a steady stream of tough questions on external data and reproducibility in public. Thank you also to `russcore`, `dzjiann`, `mitubant` and `ngyzly` for building, auditing and pushing back on each other's ideas.
+
+This was a tough, fun competition to navigate. With 7,425 teams and a small public split, every late choice felt tense. Chasing tiny public gains tempted everyone into adding brittle rules. We spent as much effort auditing data and cutting weak ideas as we spent training models. The hardest part was deciding what to try, what to trust and what to throw away.
+
+Our own final pick showed how noisy the public split can be. We chose a blend that led our conservative blend by 0.002 publicly (0.526 versus 0.524). On the private split, that pick finished fourth at 0.465. Meanwhile, our conservative blend reached 0.476 and Stage 1 alone scored 0.472. Below, we walk through the full system from raw spectrum to the final 25 structures. We share what worked, what backfired and where our local checks misled us.
+
 ## TLDR
 
 Stage 1 builds a candidate list for each molecule and ranks it, and a reranker then reorders close isomers.
@@ -20,6 +26,12 @@ We selected the blend that scored **0.526** on the public leaderboard, and it fi
 The metric scores the rank of the first correct structure. If that structure appears at rank `r` in the top 25, the molecule earns `1/r`. A missing answer or an empty list earns zero, and mean reciprocal rank at 25 (MRR@25) includes those zeros.
 
 We can therefore lose points in two ways: search can miss the correct structure, or the ranker can put it too low. Local validation had to expose both failures, so every molecule stayed in every average.
+
+### Why local validation was hard to trust
+
+Standard fold splitting misses a deeper trap in this competition. Many strong pretrained mass-spec backbones learn from published open libraries that overlap with natural-product evaluation sets. Those evaluation molecules are also already public. Because of that overlap, retrieval metrics against PubChem or COCONUT can look much stronger locally than on unseen compounds.
+
+We could not erase upstream overlap inside every released pretrained backbone we used. Instead, we trained our own scoring families and adapters strictly inside fold splits, and we excluded 755 holdout keys from adapter training. Even then, we used local CV to compare models rather than predict the leaderboard.
 
 ### Balance the classes before comparing models
 
@@ -300,4 +312,4 @@ Our code and adapters use the MIT license, and third-party code and databases re
   - [Multi-scan 316M base Transformer weights](https://www.kaggle.com/datasets/russcore/casmi-r316-weights) and [long-scan base Transformer weights and tokenizer](https://www.kaggle.com/datasets/russcore/casmi-token-submission-s12-pm9).
   - [Official RDKit 2026.03.3 wheel](https://www.kaggle.com/datasets/metric/rdkit-2026-3-3-wheel).
 
-Thanks to Enveda and Kaggle for organizing the competition.
+Happy to answer any questions in the comments.
