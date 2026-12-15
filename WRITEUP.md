@@ -3,7 +3,7 @@
 **Team** · `keithtyser`, `russcore`, `dzjiann`, `mitubant`, `ngyzly` · Jensen's mole(cule)s  
 **Result** · 4th of 7,425 teams · 0.465 private MRR@25 · 0.526 public MRR@25
 
-Thank you to Enveda and Kaggle for putting together such an interesting competition. The dataset gave us real tandem spectra of natural products. The hosts also answered a steady stream of tough questions on external data and reproducibility in public. Thank you also to `russcore`, `dzjiann`, `mitubant` and `ngyzly` for building, auditing and pushing back on each other's ideas.
+Thank you to Enveda and Kaggle for putting together such an interesting competition. The dataset gave us real tandem spectra of natural products. The hosts also answered a steady stream of tough questions on external data and reproducibility in public.
 
 This was a tough, fun competition to navigate. With 7,425 teams and a small public split, every late choice felt tense. Chasing tiny public gains tempted everyone into adding brittle rules. We spent as much effort auditing data and cutting weak ideas as we spent training models. The hardest part was deciding what to try, what to trust and what to throw away.
 
